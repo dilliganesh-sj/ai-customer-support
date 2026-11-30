@@ -22,17 +22,17 @@ base entry.
 ## How it works
 
 ```
-Gmail inbox -> poller -> events table (one row per email)
-                              |
-                  classifier (product, problem, section)
-                              |
-              rules -> reply / ask for details / escalate
-                              |
-       reply agent (tone + escalation rules + selected section)
-                              |
-          Gmail reply in thread + "ai-processed" label
-                              |
-              tickets and messages in Supabase -> dashboard
+                                 Gmail inbox -> poller -> events table (one row per email)
+                                                            |
+                                         classifier (product, problem, section)
+                                                            |
+                                        rules -> reply / ask for details / escalate
+                                                            |
+                                  reply agent (tone + escalation rules + selected section)
+                                                            |
+                                      Gmail reply in thread + "ai-processed" label
+                                                            |
+                                      tickets and messages in Supabase -> dashboard
 ```
 
 1. **Poller.** Checks Gmail for messages without the `ai-processed` label and records each one in an `events` table with a unique Gmail message ID.
