@@ -14,3 +14,4 @@ run-poller.ps1
 credentials.json
 node_modules/
 dashboard/dist/
+.vscode/
