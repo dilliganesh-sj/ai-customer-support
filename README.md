@@ -119,6 +119,8 @@ Both are protected by login. The Python version uses an HTTP-only signed cookie 
 
 To serve the built dashboard from FastAPI, run `npm run build` in `dashboard/` and start the API.
 
+![Dashboard Screenshot](dashboard/data.png)
+
 ## Evaluation
 
 ```
