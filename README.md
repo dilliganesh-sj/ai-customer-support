@@ -114,6 +114,8 @@ A React app served by FastAPI and protected by HTTP Basic login.
 
 To serve the built dashboard from FastAPI, run `npm run build` in `dashboard/` and start the API.
 
+![Dashboard Screenshot](dashboard/data.png)
+
 ## Evaluation
 
 ```
