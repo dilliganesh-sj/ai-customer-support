@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{% block title %}Harbor &amp; Pine support{% endblock %}</title>
+  <link rel="stylesheet" href="{{ static_url('/app.css') }}"/>
+  <script>
+    // Apply the stored or system theme before paint to avoid a flash.
+    (function () {
+      try {
+        var t = localStorage.getItem('dash-theme') ||
+                 (document.cookie.match(/dash-theme=(light|dark)/) || [])[1];
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-background text-foreground antialiased">
+  {% block body %}{% endblock %}
+</body>
+</html>

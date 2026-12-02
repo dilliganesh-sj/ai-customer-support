@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% block title %}Events · Harbor &amp; Pine support{% endblock %}
+{% block content %}
+<div class="flex flex-col gap-4">
+  <div>
+    <button type="button" id="check-inbox"
+            class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-primary px-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80 disabled:opacity-50">
+      <span id="check-inbox-label">Check inbox now</span>
+    </button>
+  </div>
+  <div class="overflow-x-auto rounded-lg border bg-card">
+    <table class="w-full border-collapse text-sm">
+      <thead>
+        <tr class="border-b border-border/60 text-left text-sm text-muted-foreground">
+          <th class="px-5 py-3 font-medium">ID</th>
+          <th class="px-5 py-3 font-medium">Status</th>
+          <th class="px-5 py-3 font-medium">Attempts</th>
+          <th class="px-5 py-3 font-medium">Error</th>
+          <th class="px-5 py-3 font-medium">Created</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for event in events %}
+        <tr class="border-b border-border/60 last:border-0">
+          <td class="px-5 py-2.5">{{ event.id }}</td>
+          <td class="px-5 py-2.5">{% set item = event %}{% include "includes/status_badge.html" %}</td>
+          <td class="px-5 py-2.5">{{ event.attempts }}</td>
+          <td class="max-w-xs truncate px-5 py-2.5">{{ event.error or "" }}</td>
+          <td class="px-5 py-2.5">{{ event.created_at|tolocale }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
