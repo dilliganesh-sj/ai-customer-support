@@ -81,6 +81,9 @@
     --sidebar-accent-foreground: oklch(0.205 0 0);
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.708 0 0);
+    --scrollbar-thumb: #d4d4d8;
+    --scrollbar-thumb-hover: #a1a1aa;
+    --scrollbar-track: #e4e4e7;
 }
 
 .dark {
@@ -115,11 +118,46 @@
     --sidebar-accent-foreground: oklch(0.985 0 0);
     --sidebar-border: oklch(1 0 0 / 10%);
     --sidebar-ring: oklch(0.556 0 0);
+    --scrollbar-thumb: #3f3f46;
+    --scrollbar-thumb-hover: #52525b;
+    --scrollbar-track: #27272a;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
+
+    /* Hide scrollbars on nested containers so only the page shows one. */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Legacy Edge / IE */
+    }
+  *::-webkit-scrollbar {
+    display: none; /* Chrome / Safari / Edge */
+    }
+  /* The main page scroll area gets a single small right-edge scrollbar. */
+  .app-scroll {
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track); /* Firefox thumb/track */
+    -ms-overflow-style: auto; /* Legacy Edge / IE */
+    }
+  .app-scroll::-webkit-scrollbar {
+    display: block;
+    width: 8px;
+    }
+  .app-scroll::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    }
+  .app-scroll::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+    }
+  .app-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+    }
+  /* Allow vertical scrolling only; never move the page sideways. */
+  body,
+  html {
+    overflow-x: hidden;
     }
   body {
     @apply bg-background text-foreground;
