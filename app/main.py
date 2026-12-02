@@ -78,6 +78,26 @@ def health() -> dict:
 
 app.include_router(api)
 
+# Python dashboard (server-rendered Jinja pages). Mounted before the static
+# build so its routes win when the package exists.
+try:
+    from dashboard.python_dash import public as dash_public
+    from dashboard.python_dash import router as dash_router
+    from dashboard.python_dash.main import TEMPLATE_DIR
+
+    app.include_router(dash_public)
+    app.include_router(dash_router)
+    # Serve CSS/JS under /dash/static. Mounted at an absolute path because
+    # an APIRouter prefix does not apply to Mount routes.
+    app.mount(
+        "/dash/static",
+        StaticFiles(directory=str(TEMPLATE_DIR.parent / "static")),
+        name="dash_static",
+    )
+except Exception:
+    # The Python dashboard is optional; the React build below still works.
+    pass
+
 # The built dashboard. Mounted last, so the API routes above take precedence.
 dashboard = Path(__file__).resolve().parent.parent / "dashboard" / "dist"
 if dashboard.exists():

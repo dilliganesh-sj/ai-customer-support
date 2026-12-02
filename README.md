@@ -106,7 +106,12 @@ Switching to another provider means changing the two model strings and adding th
 
 ## Dashboard
 
-A React app served by FastAPI and protected by HTTP Basic login.
+The dashboard lives at `/dash`. Two implementations are served by FastAPI:
+
+- **Python (default):** server-rendered Jinja pages under `dashboard/python_dash/`, styled by plain CSS at `dashboard/static/app.css` with no build step. When the `dashboard/python_dash` package is present, FastAPI mounts these routes automatically.
+- **React:** the original build under `dashboard/`, mounted at the root for anything still linking there. To rebuild it, run `npm run build` in `dashboard/`.
+
+Both are protected by login. The Python version uses an HTTP-only signed cookie scoped to `/dash/`; unauthenticated page requests redirect to `/dash/login`, while `/api/*` and fetch-style calls keep returning `401`.
 
 - **Events:** every processed email with its status, attempts and errors, plus a button that checks the inbox immediately
 - **Tickets:** each conversation with the proposed action for escalated cases

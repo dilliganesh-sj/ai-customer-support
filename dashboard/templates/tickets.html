@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+{% block title %}Tickets · Harbor &amp; Pine support{% endblock %}
+{% block content %}
+<div class="grid h-[calc(100vh-100px)] gap-6 lg:grid-cols-3">
+  <div class="col-span-1 overflow-y-auto rounded-lg border bg-card">
+    <div class="p-5 pb-3"><h3 class="text-base font-semibold">Tickets</h3></div>
+    <div class="px-0">
+      <table class="w-full border-collapse text-sm">
+        <tbody>
+          {% for t in tickets %}
+          <tr class="cursor-pointer border-b border-border/60 last:border-0 hover:bg-muted/50" data-ticket-row data-ticket-id="{{ t.id }}">
+            <td class="max-w-[150px] truncate px-5 py-2.5 font-medium {{ 'bg-muted/50' if selected and selected.id == t.id }}">
+              {{ t.subject }}
+            </td>
+            <td class="px-5 py-2.5">
+              {% set item = t %}{% include "includes/status_badge.html" %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="col-span-2 overflow-y-auto rounded-lg border bg-card">
+    <div class="p-5 pb-2"><h3 class="text-base font-semibold">{{ selected.subject if selected else "Select a ticket" }}</h3></div>
+    <div id="ticket-detail" class="flex flex-col gap-4 p-5 pt-3">
+      {% if selected %}
+        {% if selected.proposed_action %}
+          <div class="rounded-md bg-muted p-4 text-sm">
+            <strong class="mb-1 block">AI Proposed Action:</strong>
+            {{ selected.proposed_action }}
+            <div class="mt-2 flex gap-2">
+              <button type="button" class="inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-lg bg-primary px-2.5 text-[0.8rem] font-medium text-primary-foreground transition-colors hover:bg-primary/80">Approve</button>
+              <button type="button" class="inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-lg border border-border bg-background px-2.5 text-[0.8rem] font-medium text-foreground transition-colors hover:bg-muted dark:border-input dark:bg-input/30 dark:hover:bg-input/50">Reject</button>
+            </div>
+          </div>
+        {% endif %}
+        <div class="space-y-4">
+          {% for message in messages %}
+            <div class="flex flex-col {{ 'items-end' if message.direction == 'out' else 'items-start' }}">
+              <div class="max-w-[80%] rounded-lg p-3 text-sm {{ 'bg-primary text-primary-foreground' if message.direction == 'out' else 'bg-muted' }}">
+                <p class="mb-1 text-xs opacity-70">{{ message.from_address }} • {{ message.created_at|tolocale }}</p>
+                <p class="whitespace-pre-wrap">{{ message.body }}</p>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="pt-10 text-center text-muted-foreground">Select a ticket from the list to view the conversation and take action.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
