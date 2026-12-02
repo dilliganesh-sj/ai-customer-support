@@ -831,7 +831,7 @@ export default function App({ setLoggedIn }: { setLoggedIn: (val: boolean) => vo
           </div>
         </header>
 
-        <div className="flex-1 overflow-auto">
+        <div className="app-scroll flex-1 overflow-auto">
           <div
             className={cn(
               "h-full p-5 md:p-8",
