@@ -14,6 +14,7 @@ export type Ticket = {
   category: string | null
   status: string
   proposed_action: string | null
+  created_at: string
   updated_at: string
 }
 
