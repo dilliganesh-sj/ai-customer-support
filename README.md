@@ -19,20 +19,37 @@ base entry.
 - Playground for running a single question through the pipeline without sending email
 - Model-agnostic: the classifier and reply agent are configured as `provider:model` strings
 
-## How it works
 
-```
-                         Gmail inbox -> poller -> events table (one row per email)
-                                                            |
-                                       classifier (product, problem, section)
-                                                            |
-                                     rules -> reply / ask for details / escalate
-                                                            |
-                               reply agent (tone + escalation rules + selected section)
-                                                            |
-                                  Gmail reply in thread + "ai-processed" label
-                                                            |
-                                  tickets and messages in Supabase -> dashboard
+## System Architecture
+
+The following diagram illustrates the architecture of the AI Customer Support Automation system, integrating Groq-powered AI agents, Pydantic AI, Python and Supabase.
+
+```mermaid
+flowchart TB
+
+    A["Customer Email"] --> B["Gmail API"]
+    B --> C["Python Email Poller"]
+    C --> D[("Supabase Database")]
+
+    D --> E["Groq Email Classifier"]
+    E --> F{"Human Escalation Required?"}
+
+    F -->|Yes| G["Human Support Queue"]
+    F -->|No| H["Groq Support Agent"]
+
+    H <--> I[("Supabase Knowledge Base")]
+    H --> J["Python Decision Engine"]
+
+    J --> K{"Response Valid?"}
+
+    K -->|Yes| L["Send Reply via Gmail API"]
+    K -->|No| G
+
+    G --> M["Human Review"]
+    L --> N["Update Supabase"]
+    M --> N
+
+    N --> O["React Admin Dashboard"]
 ```
 
 1. **Poller.** Checks Gmail for messages without the `ai-processed` label and records each one in an `events` table with a unique Gmail message ID.
